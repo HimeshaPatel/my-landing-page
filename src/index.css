@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+
+/* Neon glow for buttons */
+.glow-button {
+  @apply text-white font-bold px-6 py-3 rounded-full border border-cyan-400;
+  box-shadow: 0 0 8px #0ff, 0 0 16px #0ff;
+  transition: 0.3s;
+}
+.glow-button:hover {
+  box-shadow: 0 0 16px #0ff, 0 0 32px #0ff;
+}
+
+/* Modal glass effect */
+.glass-modal {
+  @apply fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50;
+}

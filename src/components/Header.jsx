@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTimes } from "react-icons/fa";
 import logo from '../assets/images/product-style-logo.png';
 
 const Header = ({ activeSection }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
   
   const handleNavClick = (sectionId) => {
     console.log('Navigation clicked:', sectionId);
@@ -31,7 +33,7 @@ const Header = ({ activeSection }) => {
             top: Math.max(0, elementPosition),
             behavior: 'smooth'
           });
-        } catch (error) {
+        } catch {
           console.log('Smooth scroll failed, using instant scroll');
           // Method 2: Instant scroll fallback
           window.scrollTo(0, Math.max(0, elementPosition));
@@ -65,7 +67,7 @@ const Header = ({ activeSection }) => {
     </motion.div>
 
     {/* Desktop Menu */}
-    <nav className="hidden md:flex space-x-10 font-medium">
+    <nav className="hidden md:flex space-x-10 font-medium items-center">
       {[
         { name: "Home", id: "hero" },
         { name: "Services", id: "services" },
@@ -93,6 +95,28 @@ const Header = ({ activeSection }) => {
           )}
         </motion.button>
       ))}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+      >
+        <Link
+          to="/ads"
+          className={`relative px-2 transition-colors duration-300 ${
+            location.pathname === '/ads'
+              ? "text-purple-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.9)]"
+              : "text-gray-300 hover:text-purple-300"
+          }`}
+        >
+          Advertising
+          {location.pathname === '/ads' && (
+            <motion.div
+              layoutId="underline"
+              className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-400 to-blue-400 rounded-full"
+            />
+          )}
+        </Link>
+      </motion.div>
     </nav>
 
     {/* Mobile Menu Button */}
@@ -142,6 +166,23 @@ const Header = ({ activeSection }) => {
               {item.name}
             </motion.button>
           ))}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <Link
+              to="/ads"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`block hover:text-purple-400 transition-colors text-left w-full py-2 px-4 rounded-lg hover:bg-white/5 ${
+                location.pathname === '/ads'
+                  ? "text-purple-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.9)]"
+                  : "text-gray-300"
+              }`}
+            >
+              Advertising
+            </Link>
+          </motion.div>
         </div>
       </motion.nav>
     )}

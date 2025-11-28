@@ -1,0 +1,62 @@
+/* Removed conflicting root styles to allow Tailwind to work properly */
+html {
+  scroll-behavior: smooth;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+/* Floating blob rotation */
+@keyframes slowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes slowSpinReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Text glow for hero heading */
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(0,255,255,0.8); }
+  50% { text-shadow: 0 0 30px rgba(0,255,255,1); }
+}
+
+/* Utility classes */
+.animate-slowSpin { animation: slowSpin 60s linear infinite; }
+.animate-slowSpinReverse { animation: slowSpinReverse 80s linear infinite; }
+.animate-textGlow { animation: textGlow 2.5s ease-in-out infinite; }
