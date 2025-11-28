@@ -267,12 +267,12 @@ const Ads = () => {
   ];
 
   const videoAds = [
-    { video: '/src/assets/videos/Choclate ice Cream.mp4', title: "Chocolate Ice Cream", category: "Food & Beverage" },
-    { video: '/src/assets/videos/Chocolate Donut.mp4', title: "Chocolate Donut", category: "Bakery" },
-    { video: '/src/assets/videos/coffee.mp4', title: "Coffee", category: "Beverages" },
-    { video: '/src/assets/videos/Cool Drink.mp4', title: "Cool Drink", category: "Refreshments" },
-    { video: '/src/assets/videos/cup cake.mp4', title: "Cupcake", category: "Desserts" },
-    { video: '/src/assets/videos/GREEN APPLE.mp4', title: "Green Apple", category: "Fresh Produce" }
+    { video: '/videos/Choclate ice Cream.mp4', title: "Chocolate Ice Cream", category: "Food & Beverage" },
+    { video: '/videos/Chocolate Donut.mp4', title: "Chocolate Donut", category: "Bakery" },
+    { video: '/videos/coffee.mp4', title: "Coffee", category: "Beverages" },
+    { video: '/videos/Cool Drink.mp4', title: "Cool Drink", category: "Refreshments" },
+    { video: '/videos/cup cake.mp4', title: "Cupcake", category: "Desserts" },
+    { video: '/videos/GREEN APPLE.mp4', title: "Green Apple", category: "Fresh Produce" }
   ];
 
   const handleVideoClick = (index) => {
